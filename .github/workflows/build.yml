@@ -24,18 +24,22 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set Android Environment Variables
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/build-tools/34.0.0" >> $GITHUB_PATH
 
       - name: Install Cordova
         run: npm install -g cordova
 
       - name: Create Cordova Project and Build APK
         run: |
-          cordova create temp_app com.badr.souqaswan "سوق أسوان"
-          rm -rf temp_app/www/*
-          cp -r www/* temp_app/www/
-          cd temp_app
+          cordova create souq_app com.badr.souqaswan SouqAswan
+          sed -i 's/<name>SouqAswan<\/name>/<name>سوق أسوان<\/name>/' souq_app/config.xml
+          rm -rf souq_app/www/*
+          cp -r www/* souq_app/www/
+          cd souq_app
           cordova platform add android
           cordova build android
 
@@ -43,4 +47,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Souq-Aswan-APK
-          path: temp_app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          path: souq_app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
