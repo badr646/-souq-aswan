@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوق أسوان - متجر محلي متعدد المستخدمين</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: #ccfbf1;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-user {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #b45309;
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .controls {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 220px 220px;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .categories-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cat-tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .cat-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cat-pill {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .seller-box {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 14px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 4px 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .auth-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-switch button {
+      flex: 1;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .auth-switch button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🛍️ سوق أسوان</h1>
+        <span>متجر محلي لأهل أسوان وضواحيها</span>
+      </div>
+      <div class="user-bar" id="userBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="ابحث عن منتج، خدمة، أو منطقة في أسوان..." />
+      <select id="areaFilter">
+        <option value="الكل">كل مناطق أسوان</option>
+        <option value="وسط البلد">وسط البلد</option>
+        <option value="العقاد">العقاد</option>
+        <option value="السيل">السيل</option>
+        <option value="غرب سهيل">غرب سهيل</option>
+        <option value="كوم أمبو">كوم أمبو</option>
+        <option value="إدفو">إدفو</option>
+        <option value="دراو">دراو</option>
+        <option value="نصر النوبة">نصر النوبة</option>
+      </select>
+      <button class="btn-dark" onclick="openAddProductModal()">+ أضف منتجك للبيع</button>
+    </div>
+
+    <div class="categories-tabs" id="categoriesTabs"></div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>حساب سوق أسوان</h2>
+        <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+      </div>
+
+      <div class="auth-switch">
+        <button id="tabLogin" class="active" onclick="switchAuthMode('login')">تسجيل الدخول</button>
+        <button id="tabRegister" onclick="switchAuthMode('register')">إنشاء حساب جديد</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label>الاسم الكامل</label>
+          <input type="text" id="authName" placeholder="مثال: محمود حسن" />
+        </div>
+        <div class="form-group" id="phoneGroup" style="display:none;">
+          <label>رقم الهاتف (للتواصل مع المشترين)</label>
+          <input type="tel" id="authPhone" placeholder="010xxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني أو اسم المستخدم</label>
+          <input type="text" id="authIdentifier" required placeholder="user@aswan.eg أو اسم المستخدم" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn-dark" style="width:100%;" id="authSubmitBtn">دخول</button>
+      </form>
+
+      <div style="margin-top:12px; text-align:center;">
+        <button class="btn-primary" style="width:100%;" onclick="demoLogin()">⚡ دخول سريع بحساب تجريبي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>إضافة منتج جديد</h2>
+        <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+      </div>
+      <form id="productForm">
+        <div class="form-group">
+          <label>اسم المنتج</label>
+          <input type="text" id="prodTitle" required placeholder="مثال: كركديه أسواني فاخر" />
+        </div>
+        <div class="form-group">
+          <label>القسم</label>
+          <select id="prodCategory" required></select>
+        </div>
+        <div class="form-group">
+          <label>المنطقة في أسوان</label>
+          <select id="prodArea" required>
+            <option value="وسط البلد">وسط البلد</option>
+            <option value="العقاد">العقاد</option>
+            <option value="السيل">السيل</option>
+            <option value="غرب سهيل">غرب سهيل</option>
+            <option value="كوم أمبو">كوم أمبو</option>
+            <option value="إدفو">إدفو</option>
+            <option value="دراو">دراو</option>
+            <option value="نصر النوبة">نصر النوبة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>السعر (جنيه مصري)</label>
+          <input type="number" id="prodPrice" min="1" required placeholder="مثال: 150" />
+        </div>
+        <div class="form-group">
+          <label>اختر صورة من جهازك (اختياري)</label>
+          <input type="file" id="prodImageFile" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label>الوصف والتفاصيل</label>
+          <textarea id="prodDesc" rows="3" required placeholder="اكتب حالة المنتج، الكمية، أو طريقة التسليم..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">نشر المنتج في السوق</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      "الكل",
+      "منتجات أسوانية وتوابل",
+      "مشغولات نوبية وهدايا",
+      "موبايلات وإلكترونيات",
+      "أثاث ومنزل",
+      "ملابس وأزياء",
+      "سيارات ومركبات",
+      "عقارات",
+      "أخرى"
+    ];
+
+    const DEFAULT_USERS = [
+      {
+        id: "u1",
+        name: "أحمد النوبي",
+        identifier: "ahmed@aswan.eg",
+        password: "123",
+        phone: "01012345678"
+      }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        title: "كركديه أسواني أصلي (1 كيلو)",
+        category: "منتجات أسوانية وتوابل",
+        area: "وسط البلد",
+        price: 180,
+        desc: "كركديه أسواني أحمر داكن عالي الجودة، إنتاج الموسم الجديد.",
+        image: "",
+        sellerId: "u1",
+        sellerName: "أحمد النوبي",
+        sellerPhone: "01012345678",
+        createdAt: Date.now() - 3600000
+      },
+      {
+        id: "p2",
+        title: "سلة وخوص نوبي يدوي",
+        category: "مشغولات نوبية وهدايا",
+        area: "غرب سهيل",
+        price: 350,
+        desc: "مشغولات يدوية نووبية أصلية بألوان زاهية مناسبة للديكور والهدايا.",
+        image: "",
+        sellerId: "u1",
+        sellerName: "أحمد النوبي",
+        sellerPhone: "01012345678",
+        createdAt: Date.now() - 7200000
+      }
+    ];
+
+    let state = {
+      users: JSON.parse(localStorage.getItem("souq_aswan_users")) || DEFAULT_USERS,
+      products: JSON.parse(localStorage.getItem("souq_aswan_products")) || DEFAULT_PRODUCTS,
+      currentUser: JSON.parse(localStorage.getItem("souq_aswan_current_user")) || null,
+      selectedCategory: "الكل",
+      selectedArea: "الكل",
+      searchQuery: "",
+      authMode: "login"
+    };
+
+    function saveState() {
+      localStorage.setItem("souq_aswan_users", JSON.stringify(state.users));
+      localStorage.setItem("souq_aswan_products", JSON.stringify(state.products));
+      localStorage.setItem("souq_aswan_current_user", JSON.stringify(state.currentUser));
+    }
+
+    function renderUserBar() {
+      const bar = document.getElementById("userBar");
+      if (state.currentUser) {
+        bar.innerHTML = `
+          <span class="badge-user">مرحباً، ${escapeHtml(state.currentUser.name)}</span>
+          <button class="btn-outline" onclick="logout()">تسجيل خروج</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <button class="btn-outline" onclick="openAuthModal('login')">تسجيل الدخول</button>
+          <button class="btn-primary" onclick="openAuthModal('register')">حساب جديد</button>
+        `;
+      }
+    }
+
+    function renderCategories() {
+      const tabs = document.getElementById("categoriesTabs");
+      tabs.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-tab ${state.selectedCategory === cat ? "active" : ""}" onclick="selectCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
+
+      const prodCatSelect = document.getElementById("prodCategory");
+      prodCatSelect.innerHTML = CATEGORIES
+        .filter(c => c !== "الكل")
+        .map(cat => `<option value="${cat}">${cat}</option>`)
+        .join("");
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === "الكل" || p.category === state.selectedCategory;
+        const matchArea = state.selectedArea === "الكل" || p.area === state.selectedArea;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.area.toLowerCase().includes(q) ||
+          p.sellerName.toLowerCase().includes(q);
+        return matchCat && matchArea && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">لا توجد منتجات مطابقة لبحثك حالياً في سوق أسوان.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const canDelete = state.currentUser && state.currentUser.id === p.sellerId;
+        const imgHtml = p.image
+          ? `<img class="product-img" src="${p.image}" alt="${escapeHtml(p.title)}" />`
+          : `<div class="product-img" style="display:flex;align-items:center;justify-content:center;color:#475569;font-weight:600;">${escapeHtml(p.category)}</div>`;
+
+        return `
+          <article class="product-card">
+            ${imgHtml}
+            <div class="product-body">
+              <div class="product-meta">
+                <span class="cat-pill">${escapeHtml(p.category)}</span>
+                <span>📍 ${escapeHtml(p.area)}</span>
+              </div>
+              <h3 class="product-title">${escapeHtml(p.title)}</h3>
+              <p class="product-desc">${escapeHtml(p.desc)}</p>
+              <div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div>
+              <div class="seller-box">
+                <div>
+                  <div>البائع: <strong>${escapeHtml(p.sellerName)}</strong></div>
+                  <div>📞 ${escapeHtml(p.sellerPhone || "غير متاح")}</div>
+                </div>
+                ${canDelete ? `<button class="btn-danger" onclick="deleteProduct('${p.id}')">حذف</button>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("show");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    function openAuthModal(mode = "login") {
+      switchAuthMode(mode);
+      openModal("authModal");
+    }
+
+    function switchAuthMode(mode) {
+      state.authMode = mode;
+      const isRegister = mode === "register";
+      document.getElementById("tabLogin").classList.toggle("active", !isRegister);
+      document.getElementById("tabRegister").classList.toggle("active", isRegister);
+      document.getElementById("nameGroup").style.display = isRegister ? "block" : "none";
+      document.getElementById("phoneGroup").style.display = isRegister ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = isRegister ? "إنشاء الحساب" : "دخول";
+    }
+
+    function demoLogin() {
+      state.currentUser = DEFAULT_USERS[0];
+      saveState();
+      renderUserBar();
+      renderProducts();
+      closeModal("authModal");
+    }
+
+    function logout() {
+      state.currentUser = null;
+      saveState();
+      renderUserBar();
+      renderProducts();
+    }
+
+    document.getElementById("authForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const identifier = document.getElementById("authIdentifier").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      if (state.authMode === "register") {
+        const name = document.getElementById("authName").value.trim();
+        const phone = document.getElementById("authPhone").value.trim();
+        if (!name) return alert("يرجى إدخال الاسم الكامل");
+
+        const exists = state.users.some(u => u.identifier.toLowerCase() === identifier.toLowerCase());
+        if (exists) return alert("هذا الحساب مسجل بالفعل، جرّب تسجيل الدخول.");
+
+        const newUser = {
+          id: "u_" + Date.now(),
+          name,
+          identifier,
+          password,
+          phone
+        };
+        state.users.push(newUser);
+        state.currentUser = newUser;
+        saveState();
+        renderUserBar();
+        renderProducts();
+        closeModal("authModal");
+        this.reset();
+      } else {
+        const user = state.users.find(
+          u => u.identifier.toLowerCase() === identifier.toLowerCase() && u.password === password
+        );
+        if (!user) return alert("بيانات الدخول غير صحيحة.");
+        state.currentUser = user;
+        saveState();
+        renderUserBar();
+        renderProducts();
+        closeModal("authModal");
+        this.reset();
+      }
+    });
+
+    function openAddProductModal() {
+      if (!state.currentUser) {
+        alert("يرجى تسجيل الدخول أو إنشاء حساب أولاً لعرض منتجاتك.");
+        openAuthModal("login");
+        return;
+      }
+      openModal("productModal");
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("productForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!state.currentUser) return openAuthModal("login");
+
+      const title = document.getElementById("prodTitle").value.trim();
+      const category = document.getElementById("prodCategory").value;
+      const area = document.getElementById("prodArea").value;
+      const price = document.getElementById("prodPrice").value;
+      const desc = document.getElementById("prodDesc").value.trim();
+      const file = document.getElementById("prodImageFile").files[0];
+      const image = await readFileAsDataUrl(file);
+
+      const newProduct = {
+        id: "p_" + Date.now(),
+        title,
+        category,
+        area,
+        price,
+        desc,
+        image,
+        sellerId: state.currentUser.id,
+        sellerName: state.currentUser.name,
+        sellerPhone: state.currentUser.phone,
+        createdAt: Date.now()
+      };
+
+      state.products.unshift(newProduct);
+      saveState();
+      renderProducts();
+      closeModal("productModal");
+      this.reset();
+    });
+
+    function deleteProduct(id) {
+      if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderProducts();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("areaFilter").addEventListener("change", (e) => {
+      state.selectedArea = e.target.value;
+      renderProducts();
+    });
+
+    // Initial render
+    renderUserBar();
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
